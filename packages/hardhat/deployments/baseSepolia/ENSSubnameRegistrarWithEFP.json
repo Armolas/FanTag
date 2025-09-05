@@ -1,0 +1,522 @@
+{
+  "address": "0x3b3E60E47b029e787a7dD9162c386B8AbFd10F83",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_registry",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_followGate",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_resolver",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "creatorNode",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "CreatorRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "fanNode",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "FanRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "node",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "RootAllowed",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "allowedRoots",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "creatorEFPList",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "creatorOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "defaultResolver",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "followGate",
+      "outputs": [
+        {
+          "internalType": "contract IEFPFollowGate",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "rootNode",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "creatorAddr",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "efpListContract",
+          "type": "address"
+        }
+      ],
+      "name": "registerCreator",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "creatorNode",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "creatorNode",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "name": "registerFan",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "fanNode",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "registry",
+      "outputs": [
+        {
+          "internalType": "contract IDurinRegistry",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "rootNode",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "setRootAllowed",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xaff413814da44396734c93a8723b78737ec5e02e582feaf996c6d2b255a8cead",
+  "receipt": {
+    "to": null,
+    "from": "0x744cDf77b3bb55aDb00D608d9EE35C8B43d4b0C8",
+    "contractAddress": "0x3b3E60E47b029e787a7dD9162c386B8AbFd10F83",
+    "transactionIndex": 5,
+    "gasUsed": "705071",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000001000000020000000000000000000000000000020000000000000000000800000000000000000000000000080000400000000000080000000000000000000000000000000000000000000000000000000000000000008000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x6ca1d2d54d801608dd16691283a31e15c727d3243587a6203de1d7a0a23d4743",
+    "transactionHash": "0xaff413814da44396734c93a8723b78737ec5e02e582feaf996c6d2b255a8cead",
+    "logs": [
+      {
+        "transactionIndex": 5,
+        "blockNumber": 30658533,
+        "transactionHash": "0xaff413814da44396734c93a8723b78737ec5e02e582feaf996c6d2b255a8cead",
+        "address": "0x3b3E60E47b029e787a7dD9162c386B8AbFd10F83",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000744cdf77b3bb55adb00d608d9ee35c8b43d4b0c8"
+        ],
+        "data": "0x",
+        "logIndex": 8,
+        "blockHash": "0x6ca1d2d54d801608dd16691283a31e15c727d3243587a6203de1d7a0a23d4743"
+      }
+    ],
+    "blockNumber": 30658533,
+    "cumulativeGasUsed": "1888605",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xa3cbf60cb001a86b3ab340b16bc46db12e7e1b62",
+    "0x74bbcCA4312Db1c13d6BD8bd5fD6dF29Eec3a636",
+    "0x8A968aB9eb8C084FBC44c531058Fc9ef945c3D61"
+  ],
+  "numDeployments": 2,
+  "solcInputHash": "158081a8e966a22b0bb3886f691e72b4",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_registry\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_followGate\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_resolver\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"creatorNode\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"label\",\"type\":\"string\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"CreatorRegistered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"fanNode\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"label\",\"type\":\"string\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"FanRegistered\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"node\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"allowed\",\"type\":\"bool\"}],\"name\":\"RootAllowed\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"allowedRoots\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"creatorEFPList\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"creatorOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"defaultResolver\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"followGate\",\"outputs\":[{\"internalType\":\"contract IEFPFollowGate\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"rootNode\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"label\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"creatorAddr\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"efpListContract\",\"type\":\"address\"}],\"name\":\"registerCreator\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"creatorNode\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"creatorNode\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"label\",\"type\":\"string\"}],\"name\":\"registerFan\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"fanNode\",\"type\":\"bytes32\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"registry\",\"outputs\":[{\"internalType\":\"contract IDurinRegistry\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"rootNode\",\"type\":\"bytes32\"},{\"internalType\":\"bool\",\"name\":\"allowed\",\"type\":\"bool\"}],\"name\":\"setRootAllowed\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"registerCreator(bytes32,string,address,address)\":{\"notice\":\"Admin registers a creator subname under the root (e.g. `davido.fantoken.eth`)\"},\"registerFan(bytes32,string)\":{\"notice\":\"Fan registers their subname under creator, but ONLY if they follow that creator via EFP\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/ENSSubnameRegistrar.sol\":\"ENSSubnameRegistrarWithEFP\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/ENSSubnameRegistrar.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\n// Import Durin\\u2019s registry interface\\ninterface IDurinRegistry {\\n    /// Called to create a subnode under parentNode.\\n    /// Returns the ENS namehash of the new node.\\n    function createSubnode(\\n        bytes32 node,\\n        string calldata label,\\n        address owner,\\n        bytes[] calldata data\\n    ) external returns (bytes32);\\n}\\n\\n// EFP follow gate interface\\ninterface IEFPFollowGate {\\n    function followsCreator(\\n        address efpListContract,\\n        address creator,\\n        address fan\\n    ) external view returns (bool);\\n}\\n\\n// Standard Ownable\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\ncontract ENSSubnameRegistrarWithEFP is Ownable {\\n    IDurinRegistry public registry;\\n    IEFPFollowGate public followGate;\\n    address public defaultResolver;\\n\\n    // Allowed roots (e.g. fantoken.eth namehash)\\n    mapping(bytes32 => bool) public allowedRoots;\\n\\n    // Track creator info per creatorNode\\n    mapping(bytes32 => address) public creatorOwner;\\n    mapping(bytes32 => address) public creatorEFPList;\\n\\n    event RootAllowed(bytes32 indexed node, bool allowed);\\n    event CreatorRegistered(bytes32 indexed creatorNode, string label, address indexed owner);\\n    event FanRegistered(bytes32 indexed fanNode, string label, address indexed owner);\\n\\n    constructor(\\n        address _registry,\\n        address _followGate,\\n        address _resolver\\n    ) Ownable(msg.sender) {\\n        registry = IDurinRegistry(_registry);\\n        followGate = IEFPFollowGate(_followGate);\\n        defaultResolver = _resolver;\\n    }\\n\\n    function setRootAllowed(bytes32 rootNode, bool allowed) external onlyOwner {\\n        allowedRoots[rootNode] = allowed;\\n        emit RootAllowed(rootNode, allowed);\\n    }\\n\\n    /// Admin registers a creator subname under the root (e.g. `davido.fantoken.eth`)\\n    function registerCreator(\\n        bytes32 rootNode,\\n        string calldata label,\\n        address creatorAddr,\\n        address efpListContract\\n    ) external onlyOwner returns (bytes32 creatorNode) {\\n        require(allowedRoots[rootNode], \\\"Root not allowed\\\");\\n\\n        creatorNode = registry.createSubnode(\\n            rootNode,\\n            label,\\n            creatorAddr,\\n            new bytes[](0)\\n        );\\n\\n        creatorOwner[creatorNode] = creatorAddr;\\n        creatorEFPList[creatorNode] = efpListContract;\\n\\n        emit CreatorRegistered(creatorNode, label, creatorAddr);\\n    }\\n\\n    /// Fan registers their subname under creator, but ONLY if they follow that creator via EFP\\n    function registerFan(\\n        bytes32 creatorNode,\\n        string calldata label\\n    ) external returns (bytes32 fanNode) {\\n        address creatorAddr = creatorOwner[creatorNode];\\n        require(creatorAddr != address(0), \\\"Unknown creator\\\");\\n\\n        address efpList = creatorEFPList[creatorNode];\\n        bool follows = followGate.followsCreator(efpList, creatorAddr, msg.sender);\\n        require(follows, \\\"Must follow creator to register\\\");\\n\\n        fanNode = registry.createSubnode(\\n            creatorNode, \\n            label, \\n            msg.sender, \\n            new bytes[](0)    // instead of resolver address\\n        );\\n\\n        emit FanRegistered(fanNode, label, msg.sender);\\n    }\\n}\\n\",\"keccak256\":\"0x577b3671b5f2fb2bb12a3c9f828614568df1fc35d0e3fa446fb7c3849e9cce25\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b50604051610b69380380610b6983398101604081905261002f9161010d565b338061005557604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b61005e816100a1565b50600180546001600160a01b039485166001600160a01b031991821617909155600280549385169382169390931790925560038054919093169116179055610150565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b80516001600160a01b038116811461010857600080fd5b919050565b60008060006060848603121561012257600080fd5b61012b846100f1565b9250610139602085016100f1565b9150610147604085016100f1565b90509250925092565b610a0a8061015f6000396000f3fe608060405234801561001057600080fd5b50600436106100b45760003560e01c8063aec4880711610071578063aec4880714610161578063c2945d7914610174578063cdde30e21461019d578063e2334b60146101d0578063e6ed9b07146101e3578063f2fde38b146101f657600080fd5b8063638481e0146100b9578063715018a6146100ff5780637a09f14f146101095780637b1039991461012a578063828eab0e1461013d5780638da5cb5b14610150575b600080fd5b6100e26100c7366004610706565b6006602052600090815260409020546001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b610107610209565b005b61011c610117366004610768565b61021d565b6040519081526020016100f6565b6001546100e2906001600160a01b031681565b6003546100e2906001600160a01b031681565b6000546001600160a01b03166100e2565b61010761016f3660046107c2565b610456565b6100e2610182366004610706565b6005602052600090815260409020546001600160a01b031681565b6101c06101ab366004610706565b60046020526000908152604090205460ff1681565b60405190151581526020016100f6565b61011c6101de36600461080e565b6104b5565b6002546100e2906001600160a01b031681565b61010761020436600461087d565b61064b565b610211610689565b61021b60006106b6565b565b6000838152600560205260408120546001600160a01b0316806102795760405162461bcd60e51b815260206004820152600f60248201526e2ab735b737bbb71031b932b0ba37b960891b60448201526064015b60405180910390fd5b600085815260066020526040808220546002549151632a1af10d60e21b81526001600160a01b039182166004820181905285831660248301523360448301529392919091169063a86bc43490606401602060405180830381865afa1580156102e5573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610309919061089f565b9050806103585760405162461bcd60e51b815260206004820152601f60248201527f4d75737420666f6c6c6f772063726561746f7220746f207265676973746572006044820152606401610270565b6001546001600160a01b0316638bf9baba8888883360006040519080825280602002602001820160405280156103a257816020015b606081526020019060019003908161038d5790505b506040518663ffffffff1660e01b81526004016103c39594939291906108e5565b6020604051808303816000875af11580156103e2573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610406919061099f565b9350336001600160a01b0316847f7b155d9b073439a7ea1c423e3dc0137489d036dc56b47cd160c9f770e51177e888886040516104449291906109b8565b60405180910390a35050509392505050565b61045e610689565b600082815260046020908152604091829020805460ff1916841515908117909155915191825283917f72f1f0d8b1b36d2aa43625ab9afa4b9ec76bfd6a3b9e81a36ef5324cfeb68c37910160405180910390a25050565b60006104bf610689565b60008681526004602052604090205460ff166105105760405162461bcd60e51b815260206004820152601060248201526f149bdbdd081b9bdd08185b1b1bddd95960821b6044820152606401610270565b6001546001600160a01b0316638bf9baba87878787600060405190808252806020026020018201604052801561055a57816020015b60608152602001906001900390816105455790505b506040518663ffffffff1660e01b815260040161057b9594939291906108e5565b6020604051808303816000875af115801561059a573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906105be919061099f565b600081815260056020908152604080832080546001600160a01b03199081166001600160a01b038a811691821790935560069094529382902080549094169087161790925590519192509082907fc0f4241ae5e2135a3c7d8057b0497009f85c8bbf681e67d2f55164d9b5cc3f1f9061063a90899089906109b8565b60405180910390a395945050505050565b610653610689565b6001600160a01b03811661067d57604051631e4fbdf760e01b815260006004820152602401610270565b610686816106b6565b50565b6000546001600160a01b0316331461021b5760405163118cdaa760e01b8152336004820152602401610270565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561071857600080fd5b5035919050565b60008083601f84011261073157600080fd5b50813567ffffffffffffffff81111561074957600080fd5b60208301915083602082850101111561076157600080fd5b9250929050565b60008060006040848603121561077d57600080fd5b83359250602084013567ffffffffffffffff81111561079b57600080fd5b6107a78682870161071f565b9497909650939450505050565b801515811461068657600080fd5b600080604083850312156107d557600080fd5b8235915060208301356107e7816107b4565b809150509250929050565b80356001600160a01b038116811461080957600080fd5b919050565b60008060008060006080868803121561082657600080fd5b85359450602086013567ffffffffffffffff81111561084457600080fd5b6108508882890161071f565b90955093506108639050604087016107f2565b9150610871606087016107f2565b90509295509295909350565b60006020828403121561088f57600080fd5b610898826107f2565b9392505050565b6000602082840312156108b157600080fd5b8151610898816107b4565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b858152600060206080818401526109006080840187896108bc565b6001600160a01b03861660408501528381036060850152845180825282820190600581901b830184018488016000805b8481101561098c57601f198088860301875283518051808752845b81811015610966578281018c01518882018d01528b0161094b565b508681018b01859052978a0197601f019091169094018801935091870191600101610930565b50919d9c50505050505050505050505050565b6000602082840312156109b157600080fd5b5051919050565b6020815260006109cc6020830184866108bc565b94935050505056fea2646970667358221220943bcf837c2fcdab9ea6295eb14ad1c59be7d6810cedd8e55ec591e3ada5fc6d64736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100b45760003560e01c8063aec4880711610071578063aec4880714610161578063c2945d7914610174578063cdde30e21461019d578063e2334b60146101d0578063e6ed9b07146101e3578063f2fde38b146101f657600080fd5b8063638481e0146100b9578063715018a6146100ff5780637a09f14f146101095780637b1039991461012a578063828eab0e1461013d5780638da5cb5b14610150575b600080fd5b6100e26100c7366004610706565b6006602052600090815260409020546001600160a01b031681565b6040516001600160a01b0390911681526020015b60405180910390f35b610107610209565b005b61011c610117366004610768565b61021d565b6040519081526020016100f6565b6001546100e2906001600160a01b031681565b6003546100e2906001600160a01b031681565b6000546001600160a01b03166100e2565b61010761016f3660046107c2565b610456565b6100e2610182366004610706565b6005602052600090815260409020546001600160a01b031681565b6101c06101ab366004610706565b60046020526000908152604090205460ff1681565b60405190151581526020016100f6565b61011c6101de36600461080e565b6104b5565b6002546100e2906001600160a01b031681565b61010761020436600461087d565b61064b565b610211610689565b61021b60006106b6565b565b6000838152600560205260408120546001600160a01b0316806102795760405162461bcd60e51b815260206004820152600f60248201526e2ab735b737bbb71031b932b0ba37b960891b60448201526064015b60405180910390fd5b600085815260066020526040808220546002549151632a1af10d60e21b81526001600160a01b039182166004820181905285831660248301523360448301529392919091169063a86bc43490606401602060405180830381865afa1580156102e5573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610309919061089f565b9050806103585760405162461bcd60e51b815260206004820152601f60248201527f4d75737420666f6c6c6f772063726561746f7220746f207265676973746572006044820152606401610270565b6001546001600160a01b0316638bf9baba8888883360006040519080825280602002602001820160405280156103a257816020015b606081526020019060019003908161038d5790505b506040518663ffffffff1660e01b81526004016103c39594939291906108e5565b6020604051808303816000875af11580156103e2573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610406919061099f565b9350336001600160a01b0316847f7b155d9b073439a7ea1c423e3dc0137489d036dc56b47cd160c9f770e51177e888886040516104449291906109b8565b60405180910390a35050509392505050565b61045e610689565b600082815260046020908152604091829020805460ff1916841515908117909155915191825283917f72f1f0d8b1b36d2aa43625ab9afa4b9ec76bfd6a3b9e81a36ef5324cfeb68c37910160405180910390a25050565b60006104bf610689565b60008681526004602052604090205460ff166105105760405162461bcd60e51b815260206004820152601060248201526f149bdbdd081b9bdd08185b1b1bddd95960821b6044820152606401610270565b6001546001600160a01b0316638bf9baba87878787600060405190808252806020026020018201604052801561055a57816020015b60608152602001906001900390816105455790505b506040518663ffffffff1660e01b815260040161057b9594939291906108e5565b6020604051808303816000875af115801561059a573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906105be919061099f565b600081815260056020908152604080832080546001600160a01b03199081166001600160a01b038a811691821790935560069094529382902080549094169087161790925590519192509082907fc0f4241ae5e2135a3c7d8057b0497009f85c8bbf681e67d2f55164d9b5cc3f1f9061063a90899089906109b8565b60405180910390a395945050505050565b610653610689565b6001600160a01b03811661067d57604051631e4fbdf760e01b815260006004820152602401610270565b610686816106b6565b50565b6000546001600160a01b0316331461021b5760405163118cdaa760e01b8152336004820152602401610270565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561071857600080fd5b5035919050565b60008083601f84011261073157600080fd5b50813567ffffffffffffffff81111561074957600080fd5b60208301915083602082850101111561076157600080fd5b9250929050565b60008060006040848603121561077d57600080fd5b83359250602084013567ffffffffffffffff81111561079b57600080fd5b6107a78682870161071f565b9497909650939450505050565b801515811461068657600080fd5b600080604083850312156107d557600080fd5b8235915060208301356107e7816107b4565b809150509250929050565b80356001600160a01b038116811461080957600080fd5b919050565b60008060008060006080868803121561082657600080fd5b85359450602086013567ffffffffffffffff81111561084457600080fd5b6108508882890161071f565b90955093506108639050604087016107f2565b9150610871606087016107f2565b90509295509295909350565b60006020828403121561088f57600080fd5b610898826107f2565b9392505050565b6000602082840312156108b157600080fd5b8151610898816107b4565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b858152600060206080818401526109006080840187896108bc565b6001600160a01b03861660408501528381036060850152845180825282820190600581901b830184018488016000805b8481101561098c57601f198088860301875283518051808752845b81811015610966578281018c01518882018d01528b0161094b565b508681018b01859052978a0197601f019091169094018801935091870191600101610930565b50919d9c50505050505050505050505050565b6000602082840312156109b157600080fd5b5051919050565b6020815260006109cc6020830184866108bc565b94935050505056fea2646970667358221220943bcf837c2fcdab9ea6295eb14ad1c59be7d6810cedd8e55ec591e3ada5fc6d64736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "registerCreator(bytes32,string,address,address)": {
+        "notice": "Admin registers a creator subname under the root (e.g. `davido.fantoken.eth`)"
+      },
+      "registerFan(bytes32,string)": {
+        "notice": "Fan registers their subname under creator, but ONLY if they follow that creator via EFP"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 213,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "registry",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_contract(IDurinRegistry)195"
+      },
+      {
+        "astId": 216,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "followGate",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_contract(IEFPFollowGate)207"
+      },
+      {
+        "astId": 218,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "defaultResolver",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_address"
+      },
+      {
+        "astId": 222,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "allowedRoots",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 226,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "creatorOwner",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_mapping(t_bytes32,t_address)"
+      },
+      {
+        "astId": 230,
+        "contract": "contracts/ENSSubnameRegistrar.sol:ENSSubnameRegistrarWithEFP",
+        "label": "creatorEFPList",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_bytes32,t_address)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_contract(IDurinRegistry)195": {
+        "encoding": "inplace",
+        "label": "contract IDurinRegistry",
+        "numberOfBytes": "20"
+      },
+      "t_contract(IEFPFollowGate)207": {
+        "encoding": "inplace",
+        "label": "contract IEFPFollowGate",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_bytes32,t_address)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => address)",
+        "numberOfBytes": "32",
+        "value": "t_address"
+      },
+      "t_mapping(t_bytes32,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      }
+    }
+  }
+}

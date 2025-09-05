@@ -35,6 +35,15 @@ const deployYourContract: DeployFunction = async function (hre: HardhatRuntimeEn
   // Get the deployed contract to interact with it after deploying.
   const yourContract = await hre.ethers.getContract<Contract>("YourContract", deployer);
   console.log("👋 Initial greeting:", await yourContract.greeting());
+
+  const ENSSubnameRegistrar = await deploy("ENSSubnameRegistrar", {
+    from: deployer,
+    args: ["0xa3c1731a7a66a35d885ab9a40e50c7bf0117a3ed"],
+    log: true,
+    autoMine: true,
+  });
+
+  console.log("👋 ENSSubnameRegistrar deployed to:", ENSSubnameRegistrar.address);
 };
 
 export default deployYourContract;
