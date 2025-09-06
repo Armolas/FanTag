@@ -1,0 +1,36 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "contracts/ENSSubnameRegistrar.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n// Import Durin’s registry interface\ninterface IL2Registry {\n    /// Called to create a subnode under parentNode.\n    /// Returns the ENS namehash of the new node.\n    function createSubnode(\n        bytes32 node,\n        string calldata label,\n        address owner,\n        bytes[] calldata data\n    ) external returns (bytes32);\n    function baseNode() external view returns (bytes32);\n    function setAddr(bytes32 node, uint256 coinType, bytes calldata a) external;\n    function makeNode(\n        bytes32 parentNode,\n        string calldata label\n    ) external pure returns (bytes32);\n    function ownerOf(uint256 tokenId) external view returns (address owner);\n    function namehash(string calldata name) external pure returns (bytes32);\n    \n}\n\n\ncontract ENSSubnameRegistrar{\n    IL2Registry public registry;\n\n    // Track creator info per creatorNode\n    mapping(bytes32 => address) public creatorOwner;\n    mapping(address => bytes32[]) public creatorFans;\n\n    event CreatorRegistered(bytes32 indexed creatorNode, string label, address indexed owner);\n    event FanRegistered(bytes32 indexed fanNode, string label, address indexed owner);\n\n    /// @notice The chainId for the current chain\n    uint256 public chainId;\n\n    /// @notice The coinType for the current chain (ENSIP-11)\n    uint256 public immutable coinType;\n\n    /// @notice Initializes the registrar with a registry contract\n    /// @param _registry Address of the L2Registry contract\n    constructor(address _registry) {\n        // Save the chainId in memory (can only access this in assembly)\n        assembly {\n            sstore(chainId.slot, chainid())\n        }\n\n        // Calculate the coinType for the current chain according to ENSIP-11\n        coinType = (0x80000000 | chainId) >> 0;\n\n        // Save the registry address\n        registry = IL2Registry(_registry);\n    }\n\n    /// Admin registers a creator subname under the root (e.g. `davido.fantoken.eth`)\n    function registerCreator(\n        string calldata label,\n        address creatorAddr\n    ) external returns (bytes32 creatorNode) {\n\n        bytes32 node = _labelToNode(label);\n        require(creatorOwner[node] == address(0), \"Label taken\");\n        bytes memory addr = abi.encodePacked(creatorAddr); // Convert address to bytes\n\n        // Set the forward address for the current chain. This is needed for reverse resolution.\n        // E.g. if this contract is deployed to Base, set an address for chainId 8453 which is\n        // coinType 2147492101 according to ENSIP-11.\n        registry.setAddr(node, coinType, addr);\n\n        // Set the forward address for mainnet ETH (coinType 60) for easier debugging.\n        registry.setAddr(node, 60, addr);\n\n        creatorNode = registry.createSubnode(\n            registry.baseNode(),\n            label,\n            creatorAddr,\n            new bytes[](0)\n        );\n\n        creatorOwner[creatorNode] = creatorAddr;\n        emit CreatorRegistered(creatorNode, label, creatorAddr);\n    }\n\n    /// Fan registers their subname under creator, but ONLY if they follow that creator via EFP\n    function registerFan(\n        string calldata creatorLabel,\n        string calldata label\n    ) external returns (bytes32 fanNode) {\n        bytes32 creatorNode = registry.namehash(creatorLabel);\n        address creatorAddr = creatorOwner[creatorNode];\n        require(creatorAddr != address(0), \"Unknown creator\");\n\n        fanNode = registry.createSubnode(\n            creatorNode,\n            label,\n            msg.sender,\n            new bytes[](0)\n        );\n\n        bytes memory fanAddrBytes = abi.encodePacked(msg.sender);\n        registry.setAddr(fanNode, coinType, fanAddrBytes); // chain-specific coinType\n        registry.setAddr(fanNode, 60, fanAddrBytes);       // 60 = ETH for convenience/debug\n\n        creatorFans[creatorAddr].push(fanNode);\n        emit FanRegistered(fanNode, label, msg.sender);\n    }\n\n    function _labelToNode(\n        string calldata label\n    ) private view returns (bytes32) {\n        return registry.makeNode(registry.baseNode(), label);\n    }\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "paris",
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode",
+          "evm.deployedBytecode",
+          "evm.methodIdentifiers",
+          "metadata",
+          "devdoc",
+          "userdoc",
+          "storageLayout",
+          "evm.gasEstimates"
+        ],
+        "": [
+          "ast"
+        ]
+      }
+    },
+    "metadata": {
+      "useLiteralContent": true
+    }
+  }
+}

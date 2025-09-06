@@ -198,7 +198,7 @@ const deployedContracts = {
       deployedOnBlock: 30652758,
     },
     ENSSubnameRegistrar: {
-      address: "0xAf9Dd5B04990BdAeE42Fce514dcD656260a9EA57",
+      address: "0xc6fCD8ACCD58B5B10D12895dB12c6DCE0f753d96",
       abi: [
         {
           inputs: [
@@ -249,6 +249,12 @@ const deployedContracts = {
               indexed: false,
               internalType: "string",
               name: "label",
+              type: "string",
+            },
+            {
+              indexed: false,
+              internalType: "string",
+              name: "creatorLabel",
               type: "string",
             },
             {
@@ -357,9 +363,9 @@ const deployedContracts = {
         {
           inputs: [
             {
-              internalType: "bytes32",
-              name: "creatorNode",
-              type: "bytes32",
+              internalType: "string",
+              name: "creatorLabel",
+              type: "string",
             },
             {
               internalType: "string",
@@ -393,7 +399,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 30662207,
+      deployedOnBlock: 30682612,
     },
     ENSSubnameRegistrarWithEFP: {
       address: "0x3b3E60E47b029e787a7dD9162c386B8AbFd10F83",
