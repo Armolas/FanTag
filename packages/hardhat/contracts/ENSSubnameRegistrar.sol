@@ -18,6 +18,8 @@ interface IL2Registry {
         string calldata label
     ) external pure returns (bytes32);
     function ownerOf(uint256 tokenId) external view returns (address owner);
+    function namehash(string calldata name) external pure returns (bytes32);
+    
 }
 
 
@@ -29,7 +31,7 @@ contract ENSSubnameRegistrar{
     mapping(address => bytes32[]) public creatorFans;
 
     event CreatorRegistered(bytes32 indexed creatorNode, string label, address indexed owner);
-    event FanRegistered(bytes32 indexed fanNode, string label, address indexed owner);
+    event FanRegistered(bytes32 indexed fanNode, string label, string creatorLabel, address indexed owner);
 
     /// @notice The chainId for the current chain
     uint256 public chainId;
@@ -83,9 +85,10 @@ contract ENSSubnameRegistrar{
 
     /// Fan registers their subname under creator, but ONLY if they follow that creator via EFP
     function registerFan(
-        bytes32 creatorNode,
+        string calldata creatorLabel,
         string calldata label
     ) external returns (bytes32 fanNode) {
+        bytes32 creatorNode = registry.namehash(creatorLabel);
         address creatorAddr = creatorOwner[creatorNode];
         require(creatorAddr != address(0), "Unknown creator");
 
@@ -101,7 +104,7 @@ contract ENSSubnameRegistrar{
         registry.setAddr(fanNode, 60, fanAddrBytes);       // 60 = ETH for convenience/debug
 
         creatorFans[creatorAddr].push(fanNode);
-        emit FanRegistered(fanNode, label, msg.sender);
+        emit FanRegistered(fanNode, label, creatorLabel, msg.sender);
     }
 
     function _labelToNode(
