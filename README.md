@@ -1,80 +1,126 @@
-# 🏗 Scaffold-ETH 2
+# 🌟 FanTag  
+**Decentralized identity for creators & fans using ENS subnames + EFP**
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+---
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+## ✨ Short Description  
+FanTag lets creators register ENS-based fan communities, and allows fans to claim subnames tied to their favorite creators. Powered by ENS subnames + Ethereum Follow Protocol, it builds verifiable, portable identities for Web3 culture.
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+---
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## ❌ Problem  
+- Fans and creators rely on **centralized platforms** like Instagram or TikTok where usernames are siloed.  
+- No **portable identity** that works across platforms.  
+- Communities lack **verifiable ownership** and provenance.  
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+---
 
-## Requirements
+## ✅ Solution  
+- Creators register a `.fantoken.eth` domain.  
+- Fans claim subnames like `alice.creator.fantoken.eth` as their **digital fan identity**.  
+- Profiles are enriched with **EFP social graph data** + **ENS text records**.  
+- One-click wallet login via **Scaffold-ETH 2 UI**.  
+- **Offchain resolution with Durin** ensures smooth UX and faster lookups.  
 
-Before you begin, you need to install the following tools:
+---
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+## 🛠️ How It’s Made  
 
-## Quickstart
+- **Smart Contracts**  
+  - Custom **Registrar contract** for creator + fan subname registration.  
 
-To get started with Scaffold-ETH 2, follow the steps below:
+- **ENS + Durin**  
+  - ENS **Registry** for managing/issuing subnames.  
+  - **Durin** used for offchain resolution.  
 
-1. Install dependencies if it was skipped in CLI:
+- **Frontend**  
+  - Built with **Next.js**, **wagmi**, and **RainbowKit**.  
+  - **Ethereum Identity Kit (EIK)** for seamless EFP integration.  
 
-```
-cd my-dapp-example
-yarn install
-```
+- **Dev Tools**  
+  - **Hardhat** for contract deployment/testing.  
+  - **Scaffold-ETH 2** base stack for fast iteration.  
 
-2. Run a local network in the first terminal:
+- **UX Choices**  
+  - One-click creator/fan registration.  
+  - Auto-linked ENS + EFP profiles.  
+  - Offchain ENS lookups for responsiveness.  
 
-```
-yarn chain
-```
+---
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+## 🏗️ Architecture Overview  
 
-3. On a second terminal, deploy the test contract:
+```text
+Creator ENS Domain (.fantoken.eth)
+        │
+        ├── Registrar Contract → Issues Subnames
+        │
+        ├── Registry (Durin) → Ownership & Control
+        │
+        ├── Durin → Offchain Resolution for UX
+        │
+        ├── EFP → Fan/creator social graph
+        │
+        └── Frontend (Next.js + Scaffold-ETH 2)
+````
 
-```
-yarn deploy
-```
+*(Architecture diagram with logos included in pitch deck slides.)*
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+---
 
-4. On a third terminal, start your NextJS app:
+## 🌟 Features
 
-```
-yarn start
-```
+* Register **creator ENS domains**
+* Claim **fan subnames**
+* View **ENS + EFP enriched profiles**
+* **Offchain resolution with Durin** for smooth UX
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+---
 
-Run smart contract test with `yarn hardhat:test`
+## 🎥 Demo Instructions
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+1. Clone the repo:
+
+   ```bash
+   git clone https://github.com/Armolas/fantag.git
+   cd fantag
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   yarn install
+   ```
+
+3. Start local environment:
+
+   ```bash
+   yarn chain   # start local Hardhat chain  
+   yarn deploy  # deploy contracts  
+   yarn dev     # run Next.js frontend  
+   ```
+
+4. Connect wallet (MetaMask on **Sepolia**).
+
+5. Register a **creator domain** → claim a **fan subname** → view **profile**.
+
+---
+
+## 📜 Contract Details
+
+* **Registrar Contract**: `0xc6fCD8ACCD58B5B10D12895dB12c6DCE0f753d96` (Base Sepolia)
+* **Registry (Durin)**: `0xa3c1731a7a66a35d885ab9a40e50c7bf0117a3ed` (Base Sepolia)
 
 
-## Documentation
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+---
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+## 🚀 Roadmap
 
-## Contributing to Scaffold-ETH 2
+* 🎟️ NFT **Album Arts** for subname holders.
+* 🔒 **Token-gated content** for creators.
+* 🗳️ DAO governance for fan communities.
+* 🌉 Multi-chain support for broader adoption.
 
-We welcome contributions to Scaffold-ETH 2!
+---
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
